@@ -436,7 +436,7 @@ pub fn Session.undo(mut s: Session, u: Undo) -> Undo needs { World } fails { Err
             before.sort()
             let again = runs_of(p.rows, before)
             for r in runs {
-                change(mut s, .Some(list), mut p, .Move { picks: [Pick { row: x.clone() } for x in r.rows], place: r.place, block: false })?
+                change(mut s, .Some(list), mut p, .Move { picks: [Pick { row: x.clone() } for x in r.rows], place: r.place.clone(), block: false })?
             }
             .Reorder { list, runs: again }
         },

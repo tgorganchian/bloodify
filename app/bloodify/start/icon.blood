@@ -1,6 +1,6 @@
 /// The app's icon: a drop of blood that shines, with the sign for playing cut out of it, on nearly black.
-/// `bloodify.icon.main FILE.png` draws it, 1024 pixels wide; `build.sh` makes the sizes from it.
-namespace bloodify.icon
+/// `bloodify.start.icon.main FILE.png` draws it, 1024 pixels wide; `build.sh` makes the sizes from it.
+namespace bloodify.start.icon
 
 const N: u64 = 1024
 

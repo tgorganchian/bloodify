@@ -1,0 +1,10 @@
+/// The app itself.
+namespace bloodify.start
+
+pub fn main() -> u8 {
+    provide { std.sys.Host, std.tasks.PoolTasks, sound.Mac, librespot.MacCalls, librespot.Web.Mac, librespot.Vault.Mac("Bloodify", false), soloist.Mac, ui.WindowHost, ui.MacUnsafeHost, bloodify.MacAny, bloodify.Trail, bloodify.MacWindow, visuals.metal.Mtl, visuals.d3d.Gpu } {
+        if bloodify.MacWindow.alone() == 0 { return 0 }
+        let songs = "${bloodify.usual_dirs().1}/songs"
+        provide { librespot.Disk.Mac(songs, bloodify.KEEP_SONGS) } { bloodify.run_app(bloodify.Mode {}, { _ms, _s => true }) }
+    }
+}

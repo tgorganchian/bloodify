@@ -11,7 +11,7 @@ lim() { perl -e 'my $t=shift; my $p=fork; if(!$p){exec @ARGV or die} $SIG{TERM}=
 tests() { lim 900 blood test librespot sound sound.tone vorbis visuals visuals.metal soloist bloodify bloodify.wire bloodify.engine; }
 build() {
   [ -x "$W/patched/fake/target/debug/fake" ] && [ -z "$(find librespot/fake/src -newer "$W/patched/fake/target/debug/fake")" ] || bash librespot/fake/setup.sh || return 1
-  blood build --release librespot.fake.main -o "$W/spotfake" && blood build --release bloodify.shots.main -o "$W/shots" && blood build --release --opt 2 --lto full bloodify.real.main -o "$W/real"; }
+  blood build --release librespot.start.fake.main -o "$W/spotfake" && blood build --release bloodify.start.shots.main -o "$W/shots" && blood build --release --opt 2 --lto full bloodify.real.main -o "$W/real"; }
 connection() { W=$W bash librespot/fake/test.sh; }
 # app MANNERS WORDS..: the real app in a window nobody sees, with real clicks and keys, against a fresh pretended Spotify
 app() { (

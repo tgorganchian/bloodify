@@ -1,7 +1,7 @@
 /// `spot` against a pretended Spotify on this Mac, for tests only: see README.md. It has two verbs more:
 /// `hold SECONDS` keeps a session alive, and `seek SONG FILE` compares bytes from many places with the whole file,
 /// then reads it through, and looks how much memory that takes.
-namespace librespot.fake
+namespace librespot.start.fake
 
 priv fn hold(seconds: u64, config: librespot.Config) needs { librespot.World, std.sys.Stdio } fails { librespot.Error } {
     let s = librespot.Session.open(config.clone())?

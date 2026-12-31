@@ -1,7 +1,6 @@
 /// Our own librespot: signing in to Spotify, its metadata, and a track's decrypted Ogg bytes.
 Package {
     name: "librespot"
-    entry: "librespot.spot.main"
     deps: [Dep { name: "proto", source: .Blood, caps: [] }]
     ffi: Ffi {
         symbols: ["bm_*"]

@@ -3,7 +3,7 @@
 # no real key. `test-windows.sh SCENE` runs one scene with its journal. It needs Blood, clang and Python on the PATH.
 # REAL=soloist_release_windows_x86_64.zip: only Spotify's own one is unpacked, checked and given a made-up key.
 here=$(cd "$(dirname "$0")" && pwd); W=${W:-$(mktemp -d)}; cd "$here/../.."
-if [ -z "$FAKE" ]; then FAKE=$W/solofake.exe; blood build soloist.fake.main -o "$(cygpath -m "$FAKE")" > "$W/build" 2>&1 || { cat "$W/build"; exit 1; }; fi
+if [ -z "$FAKE" ]; then FAKE=$W/solofake.exe; blood build soloist.start.fake.main -o "$(cygpath -m "$FAKE")" > "$W/build" 2>&1 || { cat "$W/build"; exit 1; }; fi
 cd "$W" || exit 1; mkdir -p new old web homes; ONLY=$1
 for v in new "old -DBUILD=$(($(date +%s) - 80 * 86400))"; do set -- $v; clang -w -D_CRT_SECURE_NO_WARNINGS $2 -o $1/soloist.exe "$(cygpath -m "$here/soloist.c")" -lws2_32 -lbcrypt || exit 1; done
 touch new/CHANGELOG.md new/THIRD_PARTY_LICENSES.txt

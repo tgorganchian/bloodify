@@ -86,7 +86,7 @@ test "every format gives ffmpeg's samples, and seeking finds the very same place
             assert ours.len() == f.length() * 2 && f.position() == f.length()
             let gap = std.num.max<u64>(ours.len(), theirs.len()) - std.num.min<u64>(ours.len(), theirs.len())
             let worst = worst_difference(ours, theirs)
-            dbg(m.name)
+            dbg(m.name.clone())
             dbg(worst)
             assert gap <= 2
             // Windows leaves the silence in with which an AAC encoder begins, so its samples lie 23 ms behind ffmpeg's.

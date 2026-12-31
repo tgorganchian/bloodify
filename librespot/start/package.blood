@@ -1,0 +1,6 @@
+/// `librespot.start`: the programs that are made of `librespot`: `spot`, and the one for the pretended Spotify.
+Package {
+    name: "librespot.start"
+    entry: "librespot.start.main"
+    deps: [Dep { name: "librespot", allow_ffi: true }]
+}

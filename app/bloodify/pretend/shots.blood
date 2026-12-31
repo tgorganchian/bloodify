@@ -45,7 +45,7 @@ fn shot(mut sh: ui.Window, mut look: Look, s: State, path: str) needs { std.sys.
     if !sh.screenshot(path) { std.sys.Stdio.eprintln("no picture: $path") }
 }
 
-fn shots() -> u8 needs { ui.WindowHost, std.sys.Env, std.sys.Fs, std.sys.Stdio } {
+pub fn shots() -> u8 needs { ui.WindowHost, std.sys.Env, std.sys.Fs, std.sys.Stdio } {
     {
         let args = std.os.args()
         if args.is_empty() { return 2 }
@@ -367,7 +367,3 @@ priv fn screen_of(mut s: State, name: str) {
         _ => {}
     }
 }
-
-namespace bloodify.shots
-
-pub fn main() -> u8 { provide { ui.WindowHost, std.sys.Host } { bloodify.shots() } }

@@ -1,0 +1,15 @@
+/// `bloodify.start`: the programs that are made of `bloodify`. They have a package of their own, as others are made of it too.
+Package {
+    name: "bloodify.start"
+    entry: "bloodify.start.main"
+    deps: [
+        Dep { name: "bloodify", allow_ffi: true }
+        Dep { name: "ui", source: .Blood, allow_ffi: true, allow_callbacks: ["blood_ui_live_relayout_cb"] }
+        Dep { name: "image", source: .Blood }
+        Dep { name: "librespot", allow_ffi: true }
+        Dep { name: "soloist", allow_ffi: true }
+        Dep { name: "sound", allow_ffi: true }
+        Dep { name: "visuals.metal", allow_ffi: true }
+        Dep { name: "visuals.d3d", allow_ffi: true }
+    ]
+}

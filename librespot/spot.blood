@@ -550,11 +550,3 @@ priv fn get(o: Order, mut s: librespot.Session) needs { librespot.World, std.sys
     std.sys.Fs.write(path, all)?
     say(path)?
 }
-
-pub fn main() -> u8 {
-    let args = provide { std.sys.Host } { std.os.args() }
-    let loud = args.contains("-v") || args.contains("--verbose")
-    provide { std.sys.Host, librespot.MacCalls, librespot.Web.Mac, librespot.Vault.Mac("Blood music", false), librespot.Disk.None, librespot.Journal.Stderr(loud) } {
-        run(args, librespot.Config {})
-    }
-}

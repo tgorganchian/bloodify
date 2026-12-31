@@ -44,7 +44,7 @@ people would lose something by, or what can't be seen from outside, and best tak
 
 By hand:
 
-    blood run bloodify.shots.main -- OUT                 pictures of every screen, without a window
-    blood run bloodify.fake.main -- HOME SCENE MS [PNG]  the whole app without a window or a sound
+    blood run bloodify.start.shots.main -- OUT                 pictures of every screen, without a window
+    blood run bloodify.start.fake.main -- HOME SCENE MS [PNG]  the whole app without a window or a sound
 
 The last one has a made-up library, or talks to the pretended Spotify of `librespot/fake` (see `pretend/fake.blood`).

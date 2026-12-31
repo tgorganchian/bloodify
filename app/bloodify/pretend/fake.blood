@@ -1,6 +1,4 @@
-/// Bloodify without a window or a sound, for proofs from the command line:
-/// `bloodify.fake.main HOME SCENE MS [PICTURE]`. With `FAKE_PORT` and `FAKE_KEY` it talks to the pretended Spotify of
-/// `librespot/fake`; without them it has the made-up library.
+/// What `bloodify.start.fake` does by itself.
 namespace bloodify
 
 /// The sign-in kept in a file: a test touches no Keychain.
@@ -58,26 +56,5 @@ pub fn scene(name: str) -> Vec<(u64, Msg)> {
         "bigplay" => [(2500, .Open(.Side(4))), (5500, .Open(.Row(9000))), (6500, .Scroll(486000.0)), (7000, .Pick([9001, 9003])), (7100, .Delete), (8000, .Undo)]
         "mine" => [(2500, .Open(.Side(3))), (4000, .Pick([1, 2])), (4100, .Delete), (6000, .Undo)]
         _ => []
-    }
-}
-
-namespace bloodify.fake
-
-pub fn main() -> u8 {
-    provide { std.sys.Host, ui.WindowHost, ui.MacUnsafeHost, bloodify.MacAny, bloodify.MacWindow, visuals.metal.Mtl, visuals.d3d.Gpu, std.tasks.PoolTasks, sound.Mac, librespot.MacCalls, soloist.Mac, librespot.Web.Mac } {
-        let a = std.os.args()
-        if a.len() < 3 { return 2 }
-        let port = std.num.parse_u64(std.sys.Env.var("FAKE_PORT") ?? "") ?? 0
-        let key = std.sys.Env.var("FAKE_KEY") ?? ""
-        let mode = bloodify.Mode { quiet: true, home: a[0].clone(), pretend: port == 0, script: bloodify.scene(a[1]), until_ms: std.num.parse_u64(a[2]) ?? 3000, shot: if a.len() > 3 { a[3].clone() } else { "" } }
-        mode.hidden = std.sys.Env.var("HIDDEN") is .Some(_)
-        if std.sys.Env.var("BIG") is .Some(_) {
-            // As large as 2560 x 1440 pixels, on a headless window with two of them to a point.
-            mode.w = 1280.0
-            mode.h = 720.0
-        }
-        mode.from_ms = std.num.parse_u64(std.sys.Env.var("FROM") ?? "") ?? 0
-        if port != 0 { mode.config = librespot.Config { access_point_key: key } }
-        provide { librespot.Web.Local(port), librespot.Disk.Mac("${a[0]}/cache/songs", bloodify.KEEP_SONGS), bloodify.VaultFile("${a[0]}/vault"), librespot.Journal.Stderr(std.sys.Env.var("LOUD") is .Some(_)) } { bloodify.run_app(mode, { _ms, _s => true }) }
     }
 }

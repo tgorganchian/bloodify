@@ -1,6 +1,6 @@
 /// Runs `Soloist` against the pretended one, one scene after another; `fake/test.sh` makes what it needs.
 /// `solofake SCENE FOLDER PORT`: exit 0 when everything was as it should be.
-namespace soloist.fake
+namespace soloist.start.fake
 
 /// Spotify's download is one on this machine; everything else goes as it is.
 priv layer Near(move port: str): librespot.Web needs { librespot.Web } {

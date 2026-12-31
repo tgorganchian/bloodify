@@ -1,7 +1,6 @@
 /// `bloodify`: the Mac app. Its window (`pkg/ui`), the player's threads, and the model between them.
 Package {
     name: "bloodify"
-    entry: "bloodify.main"
     deps: [
         Dep { name: "ui", source: .Blood, allow_ffi: true, allow_callbacks: ["blood_ui_live_relayout_cb"] }
         Dep { name: "ui.app", source: .Blood, allow_ffi: true }

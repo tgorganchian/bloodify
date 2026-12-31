@@ -10,7 +10,7 @@ fi
 id=com.awesamarth.bloodify; version=0.2.4; new=out/.Bloodify.app; app=out/Bloodify.app; tmp=$(mktemp -d); trap 'rm -rf "$tmp" "$new"' EXIT
 rm -rf "$new"; mkdir -p "$new/Contents/MacOS" "$new/Contents/Resources/fonts"
 # Optimized as a whole: a tenth less work while scrolling than module by module, and half a megabyte smaller.
-blood build --release --opt 2 --lto full bloodify.main -o "$new/Contents/MacOS/Bloodify"
+blood build --release --opt 2 --lto full bloodify.start.main -o "$new/Contents/MacOS/Bloodify"
 cp app/bloodify/fonts/*.ttf app/bloodify/fonts/*.txt "$new/Contents/Resources/fonts/"
 
 # Every licence of what is built in, in one file; the About window says in short what this is.
@@ -20,7 +20,7 @@ cp app/bloodify/mac/Credits.rtf "$new/Contents/Resources/"
 # The icon is drawn once and kept; delete it to draw it again.
 icon=app/bloodify/icon.icns
 if [ ! -f $icon ]; then
-  blood build --release bloodify.icon.main -o "$tmp/icon"; "$tmp/icon" "$tmp/1024.png"; mkdir "$tmp/i.iconset"
+  blood build --release bloodify.start.icon.main -o "$tmp/icon"; "$tmp/icon" "$tmp/1024.png"; mkdir "$tmp/i.iconset"
   for s in 16 32 128 256 512; do
     sips -z $s $s "$tmp/1024.png" --out "$tmp/i.iconset/icon_${s}x$s.png" > /dev/null
     sips -z $((s * 2)) $((s * 2)) "$tmp/1024.png" --out "$tmp/i.iconset/icon_${s}x$s@2x.png" > /dev/null

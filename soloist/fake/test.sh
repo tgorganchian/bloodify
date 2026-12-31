@@ -2,7 +2,7 @@
 # Runs `Soloist` against a pretended one: every line must say ok. No sound, no Spotify, no real key. It uses the Keychain
 # entry "Blood music test", and removes it. `NOTES=1 test.sh SCENE` runs one scene and prints its journal.
 here=$(cd "$(dirname "$0")" && pwd); W=${W:-$(mktemp -d)}; bad=0
-cd "$here/../.."; source env.sh; if [ -z "$FAKE" ]; then FAKE=$W/solofake; blood build soloist.fake.main -o "$FAKE" > "$W/build" 2>&1 || { cat "$W/build"; exit 1; }; fi
+cd "$here/../.."; source env.sh; if [ -z "$FAKE" ]; then FAKE=$W/solofake; blood build soloist.start.fake.main -o "$FAKE" > "$W/build" 2>&1 || { cat "$W/build"; exit 1; }; fi
 cd "$W" || exit 1; mkdir -p new old web pids
 lim() { perl -e 'my $t=shift; my $p=fork; if(!$p){exec @ARGV or die} $SIG{ALRM}=sub{kill "KILL",$p; exit 124}; alarm $t; waitpid $p,0; exit($?>>8)' "$@"; }
 now=$(date +%s)

@@ -1,0 +1,9 @@
+/// `soloist.start`: the program that goes through every scene with the pretended Soloist.
+Package {
+    name: "soloist.start"
+    entry: "soloist.start.fake.main"
+    deps: [
+        Dep { name: "soloist", allow_ffi: true }
+        Dep { name: "librespot", allow_ffi: true }
+    ]
+}

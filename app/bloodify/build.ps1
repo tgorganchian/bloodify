@@ -24,7 +24,7 @@ if ($LASTEXITCODE) { exit 1 }
 $new = 'out\.Bloodify'; $app = 'out\Bloodify'
 if (Test-Path $new) { Remove-Item -Recurse -Force $new }
 New-Item -ItemType Directory -Force "$new\fonts" | Out-Null
-blood build --release bloodify.main -o "$new\Bloodify.exe"
+blood build --release bloodify.start.main -o "$new\Bloodify.exe"
 if ($LASTEXITCODE) { exit 1 }
 
 # A program with a window and no console: that is one number in its head (2 instead of 3).

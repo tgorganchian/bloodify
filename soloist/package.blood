@@ -2,7 +2,6 @@
 /// song keys. It is fetched from Spotify, never handed on by us.
 Package {
     name: "soloist"
-    entry: "soloist.fake.main"
     test_caps: [.Clock, .Fs, .Process, .Stdio]
     deps: [Dep { name: "librespot", allow_ffi: true }]
     ffi: Ffi {

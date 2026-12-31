@@ -82,7 +82,7 @@ priv fn undo_arrange(mut s: Session, runs: Vec<Run>) -> Undo needs { World } fai
     now.sort()
     let again = runs_of(all.rows, now)
     for r in runs {
-        change_by(mut s, .Client, .None, mut all, .Move { picks: [Pick { row: x.clone(), copy: 0, copies: 1 } for x in r.rows], place: r.place, block: true })?
+        change_by(mut s, .Client, .None, mut all, .Move { picks: [Pick { row: x.clone(), copy: 0, copies: 1 } for x in r.rows], place: r.place.clone(), block: true })?
     }
     .Arrange { runs: again }
 }

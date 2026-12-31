@@ -15,4 +15,4 @@ if [ ! -f patched/fake/n.bin ]; then
 fi
 (cd patched/fake && cargo build -q)
 [ -f song.ogg ] || ffmpeg -v error -y -f lavfi -i "anoisesrc=d=61:c=pink:r=44100:a=0.3" -ac 2 -c:a vorbis -strict -2 -b:a 320k song.ogg
-source "$here/../../env.sh"; cd "$here/../.."; blood build librespot.fake.main -o "$W/spotfake"
+source "$here/../../env.sh"; cd "$here/../.."; blood build librespot.start.fake.main -o "$W/spotfake"

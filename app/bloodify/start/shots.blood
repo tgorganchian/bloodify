@@ -1,0 +1,4 @@
+/// Pictures of every screen, without a window.
+namespace bloodify.start.shots
+
+pub fn main() -> u8 { provide { ui.WindowHost, std.sys.Host } { bloodify.shots() } }
