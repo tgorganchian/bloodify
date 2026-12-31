@@ -1,5 +1,5 @@
 name: Tools for Windows
-description: Blood 0.0.23 and LLVM 19, where build.ps1 looks for them and on the PATH
+description: Blood 0.0.28 and LLVM 19, where build.ps1 looks for them and on the PATH
 
 runs:
   using: composite
@@ -15,14 +15,14 @@ runs:
             if ((Get-FileHash $to -Algorithm SHA256).Hash -ne $hash) { throw "$url is not what it was" }
             $to
         }
-        $blood = Get-Checked 'https://github.com/anomalyco/blood/releases/download/v0.0.23/blood-0.0.23-windows-x86_64.zip' '5db3eb5c56217271f373b0000e5e6f8943a2eb22bf043af9d9da8aa95a2869dc'
-        Expand-Archive $blood "$programs\Blood-0.0.23"
+        $blood = Get-Checked 'https://github.com/anomalyco/blood/releases/download/v0.0.28/blood-0.0.28-windows-x86_64.zip' '096ab95093b94792736121437f43f5eed7a240d14030196c126db79dd1f6aa0b'
+        Expand-Archive $blood "$programs\Blood-0.0.28"
         # Only what Blood calls, out of the installer.
         $llvm = Get-Checked 'https://github.com/llvm/llvm-project/releases/download/llvmorg-19.1.7/LLVM-19.1.7-win64.exe' 'f19ae5bc4823ac69ec01dc2ded503ec80a04ad2208dda1595d1f0413c148ef90'
         7z x -y "-o$programs\llvm-19" $llvm 'bin\clang.exe' 'bin\lld-link.exe' 'lib\clang\*' | Out-Null
         if ($LASTEXITCODE) { throw '7z could not unpack LLVM' }
-        "$programs\llvm-19\bin", "$programs\Blood-0.0.23\bin" >> $env:GITHUB_PATH
+        "$programs\llvm-19\bin", "$programs\Blood-0.0.28\bin" >> $env:GITHUB_PATH
         & "$programs\llvm-19\bin\clang.exe" --version
-        & "$programs\Blood-0.0.23\bin\blood.exe" --version
-        & "$programs\Blood-0.0.23\bin\blood.exe" pkg fetch
+        & "$programs\Blood-0.0.28\bin\blood.exe" --version
+        & "$programs\Blood-0.0.28\bin\blood.exe" pkg fetch
         exit $LASTEXITCODE

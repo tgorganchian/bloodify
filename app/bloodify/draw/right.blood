@@ -221,7 +221,7 @@ fn draw_verses(mut v: ui.View<Msg>, s: State, vs: Vec<Verse>, w: f32, h: f32, si
     let lead = h * 0.42
     let sung = l.tops[now ?? 0]
     let last = if n > 0 { l.tops[n - 1] } else { 0.0 }
-    let glide = v.spring("verse", s.words_off ?? sung, ui.motion.SETTLE)
+    let glide = v.spring("verse", s.words_off ?? sung, motion.SETTLE)
     let off = std.f32.clamp(if s.words_off is .Some(x) { x } else { glide }, 0.0, last)
     // The lines that show; above the first and below the last there is air, so that these can be sung in the middle too.
     let first: u64 = 0

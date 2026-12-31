@@ -112,14 +112,14 @@ The visualizer needs more of everything; how much depends on the visual and the 
 
 ## Build it
 
-You need Xcode and Blood 0.0.23 ([how to install Blood](https://blood-lang.org)).
+You need Xcode and Blood 0.0.28 ([how to install Blood](https://blood-lang.org)).
 
     app/bloodify/build.sh          # makes out/Bloodify.app
     app/bloodify/release.sh        # packs it into out/release
 
 ### On Windows
 
-You need Windows 11 on an x86-64 processor with AVX2 (nobody has tried Windows 10), Blood 0.0.23, LLVM's `clang` and `lld-link`, and the C++ build tools of Visual Studio.
+You need Windows 11 on an x86-64 processor with AVX2 (nobody has tried Windows 10), Blood 0.0.28, LLVM's `clang` and `lld-link`, and the C++ build tools of Visual Studio.
 
     powershell -ExecutionPolicy Bypass -File app\bloodify\build.ps1      # makes out\Bloodify\Bloodify.exe
 

@@ -2,7 +2,7 @@
 namespace bloodify
 
 fn draw_stage(mut v: ui.View<Msg>, look: Look, s: State) {
-    let shown = v.spring("awake", if s.awake || s.stage_settings || !s.play.on { 1.0 } else { 0.0 }, ui.motion.SETTLE)
+    let shown = v.spring("awake", if s.awake || s.stage_settings || !s.play.on { 1.0 } else { 0.0 }, motion.SETTLE)
     v.stack("stage", ui.Box { h: .Fill, style: v.style(ui.Style { bg: .Some(if look.under { ui.Color.clear() } else { ink(0x000000) }) }) }) { v =>
         if !look.visual.is_none() { v.image("visual", ui.Size { w: s.w, h: s.h }, look.visual) }
         unseen(mut v, "wake", "Visualizer", ui.Style { bg: .Some(ui.Color.clear()) }, .Moved)
